@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Red Laser Trail",
+  "version": "1.0.0",
+  "description": "Replaces the cursor with a red laser dot that leaves a glowing, fading trail on every website.",
+  "permissions": ["storage"],
+  "action": {
+    "default_title": "Red Laser Trail",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ]
+}

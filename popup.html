@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Red Laser Trail</title>
+<style>
+  :root { color-scheme: dark; }
+  body {
+    margin: 0;
+    width: 300px;
+    padding: 16px;
+    box-sizing: border-box;
+    background: #0b0709;
+    color: #f4e9ea;
+    font: 13px/1.5 "Segoe UI", system-ui, sans-serif;
+  }
+  h1 { font-size: 15px; margin: 0 0 14px; font-weight: 600; letter-spacing: 0.01em; }
+  h1 span { color: #ff1a1a; }
+  .row { margin-bottom: 12px; }
+  .top { display: flex; justify-content: space-between; margin-bottom: 3px; }
+  output { color: #a89296; font-variant-numeric: tabular-nums; }
+  input[type="range"] { width: 100%; margin: 0; accent-color: #ff1a1a; }
+  .check { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .check input { accent-color: #ff1a1a; margin: 0; width: 16px; height: 16px; }
+  .color { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  input[type="color"] { width: 44px; height: 26px; padding: 0; border: 1px solid #2e1b20; border-radius: 6px; background: none; }
+  button {
+    font: inherit; color: #f4e9ea; background: transparent;
+    border: 1px solid #2e1b20; border-radius: 6px; padding: 6px 12px; cursor: pointer;
+  }
+  button:hover { border-color: #ff1a1a; }
+  .hint { color: #a89296; font-size: 11.5px; margin: 12px 0 0; }
+</style>
+</head>
+<body>
+  <h1>Red <span>Laser</span> Trail</h1>
+
+  <label class="check"><input id="enabled" type="checkbox"> Turn laser on</label>
+
+  <div class="row">
+    <div class="top"><label for="life">Trail length</label><output id="o-life"></output></div>
+    <input id="life" type="range" min="150" max="1800" step="50">
+  </div>
+  <div class="row">
+    <div class="top"><label for="width">Trail thickness</label><output id="o-width"></output></div>
+    <input id="width" type="range" min="1" max="20" step="1">
+  </div>
+  <div class="row">
+    <div class="top"><label for="glow">Glow</label><output id="o-glow"></output></div>
+    <input id="glow" type="range" min="0" max="50" step="1">
+  </div>
+  <div class="row">
+    <div class="top"><label for="size">Dot size</label><output id="o-size"></output></div>
+    <input id="size" type="range" min="3" max="16" step="1">
+  </div>
+
+  <div class="color"><label for="color">Color</label><input id="color" type="color"></div>
+  <label class="check"><input id="hidecur" type="checkbox"> Hide the normal cursor</label>
+
+  <button id="reset" type="button">Reset to defaults</button>
+  <p class="hint">Changes apply right away on open tabs. Browser pages such as the new tab page and the Web Store keep the normal cursor.</p>
+
+  <script src="popup.js"></script>
+</body>
+</html>
