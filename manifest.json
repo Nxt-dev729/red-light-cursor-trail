@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Red Laser Trail",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Replaces the cursor with a red laser dot that leaves a glowing, fading trail on every website.",
   "permissions": ["storage"],
   "action": {
@@ -23,7 +23,8 @@
       "matches": ["http://*/*", "https://*/*"],
       "js": ["content.js"],
       "run_at": "document_start",
-      "all_frames": true
+      "all_frames": true,
+      "match_about_blank": true
     }
   ]
 }
